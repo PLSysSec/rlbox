@@ -15,24 +15,21 @@ namespace rlbox {
   template<typename T_C_Lhs,                                                   \
            typename T_C_Rhs,                                                   \
            typename T_C_Sbx,                                                   \
-           template<typename, typename>                                        \
-           typename T_C_Wrap>                                                  \
+           template<typename, typename> typename T_C_Wrap>                     \
   friend inline tainted<T_C_Lhs, T_C_Sbx> sandbox_reinterpret_cast(            \
     const T_C_Wrap<T_C_Rhs, T_C_Sbx>& rhs) noexcept;                           \
                                                                                \
   template<typename T_C_Lhs,                                                   \
            typename T_C_Rhs,                                                   \
            typename T_C_Sbx,                                                   \
-           template<typename, typename>                                        \
-           typename T_C_Wrap>                                                  \
+           template<typename, typename> typename T_C_Wrap>                     \
   friend inline tainted<T_C_Lhs, T_C_Sbx> sandbox_const_cast(                  \
     const T_C_Wrap<T_C_Rhs, T_C_Sbx>& rhs) noexcept;                           \
                                                                                \
   template<typename T_C_Lhs,                                                   \
            typename T_C_Rhs,                                                   \
            typename T_C_Sbx,                                                   \
-           template<typename, typename>                                        \
-           typename T_C_Wrap>                                                  \
+           template<typename, typename> typename T_C_Wrap>                     \
   friend inline tainted<T_C_Lhs, T_C_Sbx> sandbox_static_cast(                 \
     const T_C_Wrap<T_C_Rhs, T_C_Sbx>& rhs) noexcept;
 
@@ -42,8 +39,7 @@ namespace rlbox {
 template<typename T_Lhs,
          typename T_Rhs,
          typename T_Sbx,
-         template<typename, typename>
-         typename T_Wrap>
+         template<typename, typename> typename T_Wrap>
 inline tainted<T_Lhs, T_Sbx> sandbox_reinterpret_cast(
   const T_Wrap<T_Rhs, T_Sbx>& rhs) noexcept
 {
@@ -63,8 +59,7 @@ inline tainted<T_Lhs, T_Sbx> sandbox_reinterpret_cast(
 template<typename T_Lhs,
          typename T_Rhs,
          typename T_Sbx,
-         template<typename, typename>
-         typename T_Wrap>
+         template<typename, typename> typename T_Wrap>
 inline tainted<T_Lhs, T_Sbx> sandbox_const_cast(
   const T_Wrap<T_Rhs, T_Sbx>& rhs) noexcept
 {
@@ -83,8 +78,7 @@ inline tainted<T_Lhs, T_Sbx> sandbox_const_cast(
 template<typename T_Lhs,
          typename T_Rhs,
          typename T_Sbx,
-         template<typename, typename>
-         typename T_Wrap>
+         template<typename, typename> typename T_Wrap>
 inline tainted<T_Lhs, T_Sbx> sandbox_static_cast(
   const T_Wrap<T_Rhs, T_Sbx>& rhs) noexcept
 {
@@ -104,8 +98,7 @@ template<typename T_Sbx,
          typename T_Rhs,
          typename T_Val,
          typename T_Num,
-         template<typename, typename>
-         typename T_Wrap>
+         template<typename, typename> typename T_Wrap>
 inline T_Wrap<T_Rhs*, T_Sbx> memset(rlbox_sandbox<T_Sbx>& sandbox,
                                     T_Wrap<T_Rhs*, T_Sbx> ptr,
                                     T_Val value,
@@ -156,8 +149,7 @@ template<typename T_Sbx,
          typename T_Rhs,
          typename T_Lhs,
          typename T_Num,
-         template<typename, typename>
-         typename T_Wrap>
+         template<typename, typename> typename T_Wrap>
 inline T_Wrap<T_Rhs*, T_Sbx> memcpy(rlbox_sandbox<T_Sbx>& sandbox,
                                     T_Wrap<T_Rhs*, T_Sbx> dest,
                                     T_Lhs src,
@@ -211,8 +203,7 @@ template<typename T_Sbx,
          typename T_Rhs,
          typename T_Lhs,
          typename T_Num,
-         template<typename, typename>
-         typename T_Wrap>
+         template<typename, typename> typename T_Wrap>
 inline T_Wrap<T_Rhs*, T_Sbx> strncpy(rlbox_sandbox<T_Sbx>& sandbox,
                                      T_Wrap<T_Rhs*, T_Sbx> dest,
                                      T_Lhs src,
@@ -384,8 +375,7 @@ tainted<T*, T_Sbx> copy_memory_or_grant_access(rlbox_sandbox<T_Sbx>& sandbox,
  */
 template<typename T_Sbx,
          typename T,
-         template<typename, typename>
-         typename T_Wrap>
+         template<typename, typename> typename T_Wrap>
 T* copy_memory_or_deny_access(rlbox_sandbox<T_Sbx>& sandbox,
                               T_Wrap<T*, T_Sbx> src,
                               size_t num,

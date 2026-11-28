@@ -179,7 +179,7 @@ public:
 
 #define CompoundAssignmentOp(opSymbol)                                         \
   template<typename T_Rhs>                                                     \
-  inline constexpr T_Wrap<T, T_Sbx>& operator opSymbol##=(const T_Rhs & rhs)   \
+  inline constexpr T_Wrap<T, T_Sbx>& operator opSymbol## = (const T_Rhs& rhs)  \
   {                                                                            \
     auto& this_ref = impl();                                                   \
     this_ref = this_ref opSymbol rhs;                                          \
